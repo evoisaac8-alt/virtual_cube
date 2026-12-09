@@ -1,0 +1,8 @@
+{
+  "name": "3×3 魔術方塊打亂檢視器",
+  "description": "互動式 3×3 魔術方塊打亂檢視器與白底十字最佳解計算工具，支援 WCA 標準打亂公式解析與 3D 拖曳旋轉。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

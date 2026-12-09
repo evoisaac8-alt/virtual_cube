@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+  --font-body: "DM Sans", "Noto Sans TC", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-mobile-bg: #0A0A0C;
+  --color-mobile-surface: #161618;
+  --color-mobile-surface-hover: #222228;
+  --color-mobile-border: #2C2C34;
+  --color-mobile-text: #F5F5F7;
+  --color-mobile-text-muted: #A1A1AA;
+  --color-mobile-btn: #FFFFFF;
+  --color-mobile-btn-hover: #E4E4E7;
+  --color-on-mobile-btn: #0A0A0C;
+  --color-mobile-error: #FF8A8A;
+
+  --color-stage-bg: #FFFFFF;
+  --color-stage-chip: #FFF1ED;
+  --color-stage-border: #E1BFB5;
+  --color-stage-border-hover: #8D7168;
+  --color-stage-text: #261814;
+  --color-stage-text-muted: #59413A;
+  --color-stage-hover: #FFE9E3;
+  --color-stage-focus: #9B2F00;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-mobile-bg);
+    color: var(--color-mobile-text);
+  }
+}
+
+.cube-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

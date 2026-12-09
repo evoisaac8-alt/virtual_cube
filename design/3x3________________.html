@@ -1,0 +1,1011 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3x3 魔術方塊打亂檢視器 (手機版) — Warm Workshop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c12160011df4cd51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mobile-bg': '#0A0A0C',
+        'mobile-surface': '#16161A',
+        'mobile-surface-hover': '#222228',
+        'mobile-border': '#2C2C34',
+        'mobile-text': '#F5F5F7',
+        'mobile-text-muted': '#A1A1AA',
+        'mobile-btn': '#FFFFFF',
+        'mobile-btn-hover': '#E4E4E7',
+        'on-mobile-btn': '#0A0A0C',
+        'mobile-accent': '#FFFFFF',
+        'mobile-error': '#FF8A8A',
+        'sidebar-bg': '#000B2E',
+        'sidebar-surface': '#081747',
+        'sidebar-surface-hover': '#0E225E',
+        'sidebar-border': '#1C357D',
+        'sidebar-text': '#F0F4FF',
+        'sidebar-text-muted': '#A8BAE8',
+        'sidebar-btn': '#0040FF',
+        'sidebar-btn-hover': '#245BFF',
+        'on-sidebar-btn': '#FFFFFF',
+        'sidebar-accent': '#7AA2FF',
+        'sidebar-error': '#FF8A8A',
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2410C',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069DE',
+        'light-on-tertiary-container': '#ECF0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261814',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EED5CD',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E3',
+        'light-surface-container-high': '#FCE3DB',
+        'light-surface-container-highest': '#F7DDD6',
+        'light-on-surface': '#261814',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'light-inverse-surface': '#3C2D28',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#C2410C',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#0069DE',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100C',
+        'dark-on-background': '#F7DDD6',
+        'dark-surface': '#1D100C',
+        'dark-surface-dim': '#1D100C',
+        'dark-surface-bright': '#463631',
+        'dark-surface-container-lowest': '#170B08',
+        'dark-surface-container-low': '#261814',
+        'dark-surface-container': '#2A1C18',
+        'dark-surface-container-high': '#352722',
+        'dark-surface-container-highest': '#41312C',
+        'dark-on-surface': '#F7DDD6',
+        'dark-surface-variant': '#59413A',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+        'dark-inverse-surface': '#F7DDD6',
+        'dark-inverse-on-surface': '#3C2D28',
+        'dark-inverse-primary': '#AC3400',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;family=Geist:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    #cube-canvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-mobile-bg text-mobile-text font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top 3D Cube Stage -->
+    <main class="relative bg-light-surface-container-lowest border-b border-mobile-border flex flex-col h-[340px]">
+
+      <!-- Stage Top Overlay Bar -->
+      <div class="absolute top-0 left-0 right-0 z-10 p-gutter-md flex items-center justify-between gap-gutter-sm pointer-events-none">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant pointer-events-auto">
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">drag_pan</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">拖曳旋轉視角</span>
+        </div>
+
+        <!-- COMPONENT: button-secondary -->
+        <button id="reset-view-btn" data-component-id="button-stage-reset" data-component-type="button" data-component-variant="secondary" type="button" class="pointer-events-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container hover:border-light-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">360</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">重設視角</span>
+        </button>
+      </div>
+
+      <!-- 3D Interactive Canvas -->
+      <div id="canvas-stage" class="relative flex-1 w-full">
+        <canvas id="cube-canvas" class="absolute inset-0 w-full h-full block cursor-grab"></canvas>
+      </div>
+
+    </main>
+
+    <!-- Bottom Black Control Panel (White Buttons) -->
+    <section class="flex-1 bg-mobile-bg text-mobile-text p-gutter-md flex flex-col justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-md">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-mobile-border">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-mobile-accent" aria-hidden="true">deployed_code</span>
+            <h1 class="font-headline text-title-md text-mobile-text" data-design-text-token="title-md">3×3 魔術方塊打亂檢視器</h1>
+          </div>
+          <span id="move-count-badge" class="font-mono text-mono-sm text-mobile-text-muted tabular-nums" data-design-text-token="mono-sm">19 步</span>
+        </header>
+
+        <!-- Scramble Input Form -->
+        <form id="scramble-form" class="flex flex-col gap-gutter-sm" novalidate>
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-body text-label-sm text-mobile-text-muted" data-design-text-token="label-sm">Scramble 打亂公式（支援 U, D, L, R, F, B 搭配 &#39; 或 2）</span>
+            <textarea id="scramble-input" rows="2" spellcheck="false" autocomplete="off" placeholder="例如：R U R&#39; U&#39; F2 D&#39; L2 B" aria-describedby="scramble-error" class="w-full px-gutter-md py-gutter-sm rounded bg-mobile-surface text-mobile-text font-mono text-mono-sm border border-mobile-border placeholder:text-mobile-text-muted focus:outline-none focus:border-mobile-btn focus:ring-1 focus:ring-mobile-btn transition-colors duration-state-change ease-state-change resize-none">R2 D&#39; F2 U L2 B2 U&#39; F2 D&#39; R&#39; U2 B L&#39; D R&#39; F2 U&#39; B2 L</textarea>
+            <span id="scramble-error" role="alert" class="hidden font-body text-body-sm text-mobile-error" data-design-text-token="body-sm"></span>
+          </label>
+
+          <!-- Primary White Button & Secondary Actions -->
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button id="apply-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-mobile-btn text-on-mobile-btn border border-mobile-btn hover:bg-mobile-btn-hover hover:border-mobile-btn-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mobile-btn focus-visible:ring-offset-2 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">生成打亂方塊</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <!-- COMPONENT: button-with-icon -->
+              <button id="random-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-mobile-surface text-mobile-text border border-mobile-border hover:bg-mobile-surface-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mobile-btn cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shuffle</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">隨機打亂</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button id="solved-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-mobile-surface text-mobile-text border border-mobile-border hover:bg-mobile-surface-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mobile-btn cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">還原初始</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- White Cross Optimal Solution Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-md rounded bg-mobile-surface border border-mobile-border flex flex-col gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-mobile-text" data-design-text-token="title-md">白底十字最佳解</h2>
+            <span id="cross-step-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded bg-mobile-btn text-on-mobile-btn font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">—</span>
+          </header>
+          <p id="cross-orientation-text" class="font-body text-body-sm text-mobile-text-muted" data-design-text-token="body-sm">
+            計算中
+          </p>
+          <div class="pt-gutter-xs border-t border-mobile-border">
+            <p id="cross-solution-text" class="font-mono text-mono-md text-mobile-accent break-words tabular-nums" data-design-text-token="mono-md">—</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Footer -->
+      <footer class="pt-gutter-sm border-t border-mobile-border flex items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-mobile-text-muted" data-design-text-token="body-sm">WCA 標準配色</span>
+        <span class="font-mono text-mono-sm text-mobile-text-muted" data-design-text-token="mono-sm">3×3×3</span>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // GAN Air SM Black-Base WCA Colors (half-bright signature shades)
+      const STICKER_COLORS = {
+        U: '#F8FAFC',
+        D: '#FFE600',
+        F: '#00B84D',
+        B: '#0047BA',
+        R: '#D4001A',
+        L: '#FF6A00'
+      };
+      const PLASTIC_COLOR = '#161618';
+      const PLASTIC_EDGE = '#0B0B0D';
+
+      // Cube State: 26 outer cubies
+      let cubies = [];
+
+      function createSolvedCube() {
+        const list = [];
+        for (let x = -1; x <= 1; x++) {
+          for (let y = -1; y <= 1; y++) {
+            for (let z = -1; z <= 1; z++) {
+              if (x === 0 && y === 0 && z === 0) continue;
+              const stickers = [];
+              if (y === 1) stickers.push({ nx: 0, ny: 1, nz: 0, color: STICKER_COLORS.U });
+              if (y === -1) stickers.push({ nx: 0, ny: -1, nz: 0, color: STICKER_COLORS.D });
+              if (z === 1) stickers.push({ nx: 0, ny: 0, nz: 1, color: STICKER_COLORS.F });
+              if (z === -1) stickers.push({ nx: 0, ny: 0, nz: -1, color: STICKER_COLORS.B });
+              if (x === 1) stickers.push({ nx: 1, ny: 0, nz: 0, color: STICKER_COLORS.R });
+              if (x === -1) stickers.push({ nx: -1, ny: 0, nz: 0, color: STICKER_COLORS.L });
+              list.push({ x, y, z, stickers });
+            }
+          }
+        }
+        return list;
+      }
+
+      function rotateVecCW(face, x, y, z) {
+        switch (face) {
+          case 'R': return [x, z, -y];
+          case 'L': return [x, -z, y];
+          case 'U': return [-z, y, x];
+          case 'D': return [z, y, -x];
+          case 'F': return [y, -x, z];
+          case 'B': return [-y, x, z];
+          default: return [x, y, z];
+        }
+      }
+
+      function applyQuarterTurn(moveBase) {
+        const rotFaceMap = {
+          R: 'R', Rw: 'R', r: 'R', x: 'R',
+          L: 'L', Lw: 'L', l: 'L', M: 'L',
+          U: 'U', Uw: 'U', u: 'U', y: 'U',
+          D: 'D', Dw: 'D', d: 'D', E: 'D',
+          F: 'F', Fw: 'F', f: 'F', S: 'F', z: 'F',
+          B: 'B', Bw: 'B', b: 'B'
+        };
+        const rotFace = rotFaceMap[moveBase];
+        if (!rotFace) return;
+
+        for (let i = 0; i < cubies.length; i++) {
+          const c = cubies[i];
+          let match = false;
+          switch (moveBase) {
+            case 'R': match = c.x === 1; break;
+            case 'Rw': case 'r': match = c.x >= 0; break;
+            case 'L': match = c.x === -1; break;
+            case 'Lw': case 'l': match = c.x <= 0; break;
+            case 'U': match = c.y === 1; break;
+            case 'Uw': case 'u': match = c.y >= 0; break;
+            case 'D': match = c.y === -1; break;
+            case 'Dw': case 'd': match = c.y <= 0; break;
+            case 'F': match = c.z === 1; break;
+            case 'Fw': case 'f': match = c.z >= 0; break;
+            case 'B': match = c.z === -1; break;
+            case 'Bw': case 'b': match = c.z <= 0; break;
+            case 'M': match = c.x === 0; break;
+            case 'E': match = c.y === 0; break;
+            case 'S': match = c.z === 0; break;
+            case 'x': case 'y': case 'z': match = true; break;
+          }
+
+          if (!match) continue;
+
+          const [nx, ny, nz] = rotateVecCW(rotFace, c.x, c.y, c.z);
+          c.x = nx;
+          c.y = ny;
+          c.z = nz;
+
+          for (let j = 0; j < c.stickers.length; j++) {
+            const s = c.stickers[j];
+            const [snx, sny, snz] = rotateVecCW(rotFace, s.nx, s.ny, s.nz);
+            s.nx = snx;
+            s.ny = sny;
+            s.nz = snz;
+          }
+        }
+      }
+
+      function parseScramble(raw) {
+        const cleaned = raw
+          .replace(/[’‘`′＇]/g, "'")
+          .replace(/²/g, '2')
+          .replace(/[(),\[\]]/g, ' ')
+          .trim();
+        if (!cleaned) return { ok: true, moves: [] };
+
+        const tokens = cleaned.split(/\s+/);
+        const moves = [];
+        const validRe = /^([UDLRFB]w?|[udlrfbMESxyz])(['2]?)$/;
+
+        for (let i = 0; i < tokens.length; i++) {
+          const tok = tokens[i];
+          const m = tok.match(validRe);
+          if (!m) {
+            return {
+              ok: false,
+              error: `無法辨識符號「${tok}」，請使用標準 WCA 符號（如 R U R' U' F2）`
+            };
+          }
+          const face = m[1];
+          const mod = m[2];
+          const turns = mod === '2' ? 2 : mod === "'" ? 3 : 1;
+          moves.push({ token: tok, face, turns });
+        }
+        return { ok: true, moves };
+      }
+
+      function applyScramble(moves) {
+        cubies = createSolvedCube();
+        for (let i = 0; i < moves.length; i++) {
+          const m = moves[i];
+          for (let t = 0; t < m.turns; t++) {
+            applyQuarterTurn(m.face);
+          }
+        }
+      }
+
+      function generateRandomScramble(length = 20) {
+        const faces = ['U', 'D', 'L', 'R', 'F', 'B'];
+        const mods = ['', "'", '2'];
+        const axisOf = { U: 0, D: 0, L: 1, R: 1, F: 2, B: 2 };
+        const result = [];
+        let lastFace = '';
+        let secondLastFace = '';
+
+        while (result.length < length) {
+          const f = faces[Math.floor(Math.random() * faces.length)];
+          if (f === lastFace) continue;
+          if (secondLastFace && axisOf[f] === axisOf[lastFace] && f === secondLastFace) continue;
+          const mod = mods[Math.floor(Math.random() * mods.length)];
+          result.push(f + mod);
+          secondLastFace = lastFace;
+          lastFace = f;
+        }
+        return result.join(' ');
+      }
+
+      // 3D Camera & Trackball Matrix
+      function matMul(a, b) {
+        const out = [0,0,0, 0,0,0, 0,0,0];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            out[r*3 + c] = a[r*3]*b[c] + a[r*3+1]*b[3+c] + a[r*3+2]*b[6+c];
+          }
+        }
+        return out;
+      }
+
+      function rotX(rad) {
+        const c = Math.cos(rad), s = Math.sin(rad);
+        return [1,0,0, 0,c,-s, 0,s,c];
+      }
+
+      function rotY(rad) {
+        const c = Math.cos(rad), s = Math.sin(rad);
+        return [c,0,s, 0,1,0, -s,0,c];
+      }
+
+      function transformVec(m, x, y, z) {
+        return [
+          m[0]*x + m[1]*y + m[2]*z,
+          m[3]*x + m[4]*y + m[5]*z,
+          m[6]*x + m[7]*y + m[8]*z
+        ];
+      }
+
+      function getDefaultRotation() {
+        return matMul(rotX(0.48), rotY(-0.62));
+      }
+
+      let camRot = getDefaultRotation();
+      let camZoom = 1.0;
+      let velX = 0;
+      let velY = 0;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      const canvas = document.getElementById('cube-canvas');
+      const ctx = canvas.getContext('2d');
+      const stage = document.getElementById('canvas-stage');
+
+      function resizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const targetW = Math.max(1, Math.floor(rect.width * dpr));
+        const targetH = Math.max(1, Math.floor(rect.height * dpr));
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+          return true;
+        }
+        return false;
+      }
+
+      function shadeHex(hex, factor) {
+        const num = parseInt(hex.slice(1), 16);
+        let r = Math.round(((num >> 16) & 255) * factor);
+        let g = Math.round(((num >> 8) & 255) * factor);
+        let b = Math.round((num & 255) * factor);
+        r = Math.max(0, Math.min(255, r));
+        g = Math.max(0, Math.min(255, g));
+        b = Math.max(0, Math.min(255, b));
+        return `rgb(${r},${g},${b})`;
+      }
+
+      function drawRoundedQuad(pts, fillStyle, strokeStyle, lineWidth, cornerRatio = 0.20) {
+        ctx.beginPath();
+        const n = pts.length;
+        for (let i = 0; i < n; i++) {
+          const prev = pts[(i - 1 + n) % n];
+          const curr = pts[i];
+          const next = pts[(i + 1) % n];
+          const p1x = curr[0] + (prev[0] - curr[0]) * cornerRatio;
+          const p1y = curr[1] + (prev[1] - curr[1]) * cornerRatio;
+          const p2x = curr[0] + (next[0] - curr[0]) * cornerRatio;
+          const p2y = curr[1] + (next[1] - curr[1]) * cornerRatio;
+          if (i === 0) {
+            ctx.moveTo(p1x, p1y);
+          } else {
+            ctx.lineTo(p1x, p1y);
+          }
+          ctx.quadraticCurveTo(curr[0], curr[1], p2x, p2y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+        if (strokeStyle) {
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+      }
+
+      const FACE_DEFS = [
+        { nx: 1, ny: 0, nz: 0, u: [0, 0, -1], v: [0, 1, 0] },
+        { nx: -1, ny: 0, nz: 0, u: [0, 0, 1], v: [0, 1, 0] },
+        { nx: 0, ny: 1, nz: 0, u: [1, 0, 0], v: [0, 0, -1] },
+        { nx: 0, ny: -1, nz: 0, u: [1, 0, 0], v: [0, 0, 1] },
+        { nx: 0, ny: 0, nz: 1, u: [1, 0, 0], v: [0, 1, 0] },
+        { nx: 0, ny: 0, nz: -1, u: [-1, 0, 0], v: [0, 1, 0] }
+      ];
+
+      function renderCube() {
+        resizeCanvas();
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const minDim = Math.min(w, h);
+        const camDist = 19.0;
+        const focal = minDim * 2.85 * camZoom;
+        const cx = w * 0.5;
+        const cy = h * 0.5 + minDim * 0.04;
+        const cubieHalf = 0.49;
+        const stickerHalf = 0.39;
+
+        function project(wx, wy, wz) {
+          const [rx, ry, rz] = transformVec(camRot, wx, wy, wz);
+          const z = camDist - rz;
+          const scale = focal / z;
+          return [cx + rx * scale, cy - ry * scale, z];
+        }
+
+        const sorted = cubies.map(c => {
+          const [rx, ry, rz] = transformVec(camRot, c.x, c.y, c.z);
+          const dz = camDist - rz;
+          const distSq = rx * rx + ry * ry + dz * dz;
+          return { c, distSq };
+        }).sort((a, b) => b.distSq - a.distSq);
+
+        for (let i = 0; i < sorted.length; i++) {
+          const cubie = sorted[i].c;
+          const isCenter = (Math.abs(cubie.x) + Math.abs(cubie.y) + Math.abs(cubie.z)) === 1;
+
+          for (let f = 0; f < FACE_DEFS.length; f++) {
+            const fd = FACE_DEFS[f];
+            const fcx = cubie.x + fd.nx * cubieHalf;
+            const fcy = cubie.y + fd.ny * cubieHalf;
+            const fcz = cubie.z + fd.nz * cubieHalf;
+
+            const [rcx, rcy, rcz] = transformVec(camRot, fcx, fcy, fcz);
+            const [rnx, rny, rnz] = transformVec(camRot, fd.nx, fd.ny, fd.nz);
+
+            const dot = rcx * rnx + rcy * rny + (rcz - camDist) * rnz;
+            if (dot >= 0) continue;
+
+            const corners = [
+              [-1, -1], [1, -1], [1, 1], [-1, 1]
+            ].map(([su, sv]) => {
+              const px = fcx + (fd.u[0] * su + fd.v[0] * sv) * cubieHalf;
+              const py = fcy + (fd.u[1] * su + fd.v[1] * sv) * cubieHalf;
+              const pz = fcz + (fd.u[2] * su + fd.v[2] * sv) * cubieHalf;
+              return project(px, py, pz);
+            });
+
+            drawRoundedQuad(corners, PLASTIC_COLOR, PLASTIC_EDGE, Math.max(1, minDim * 0.002), 0.10);
+
+            let stickerColor = null;
+            for (let s = 0; s < cubie.stickers.length; s++) {
+              const st = cubie.stickers[s];
+              if (st.nx === fd.nx && st.ny === fd.ny && st.nz === fd.nz) {
+                stickerColor = st.color;
+                break;
+              }
+            }
+
+            if (stickerColor) {
+              const sCorners = [
+                [-1, -1], [1, -1], [1, 1], [-1, 1]
+              ].map(([su, sv]) => {
+                const px = fcx + fd.nx * 0.004 + (fd.u[0] * su + fd.v[0] * sv) * stickerHalf;
+                const py = fcy + fd.ny * 0.004 + (fd.u[1] * su + fd.v[1] * sv) * stickerHalf;
+                const pz = fcz + fd.nz * 0.004 + (fd.u[2] * su + fd.v[2] * sv) * stickerHalf;
+                return project(px, py, pz);
+              });
+
+              const light = Math.max(0.78, Math.min(1.04, 0.85 + rnz * 0.13 + rny * 0.07));
+              const shaded = shadeHex(stickerColor, light);
+              const stickerRound = isCenter ? 0.30 : 0.22;
+              drawRoundedQuad(sCorners, shaded, 'rgba(0,0,0,0.22)', Math.max(0.75, minDim * 0.0014), stickerRound);
+            }
+          }
+        }
+      }
+
+      function tick() {
+        if (!isDragging && (Math.abs(velX) > 0.0002 || Math.abs(velY) > 0.0002)) {
+          camRot = matMul(rotY(velX), camRot);
+          camRot = matMul(rotX(velY), camRot);
+          velX *= 0.92;
+          velY *= 0.92;
+          renderCube();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velX = 0;
+        velY = 0;
+        canvas.classList.remove('cursor-grab');
+        canvas.classList.add('cursor-grabbing');
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+
+        const sensitivity = 0.0095;
+        velX = dx * sensitivity;
+        velY = dy * sensitivity;
+        camRot = matMul(rotY(velX), camRot);
+        camRot = matMul(rotX(velY), camRot);
+        renderCube();
+      });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        canvas.classList.remove('cursor-grabbing');
+        canvas.classList.add('cursor-grab');
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 0.94 : 1.06;
+        camZoom = Math.max(0.55, Math.min(1.65, camZoom * factor));
+        renderCube();
+      }, { passive: false });
+
+      // Optimal White Cross Solver (IDA* in HTM, ergonomic orientation avoiding B moves)
+      const SOLVER_FACES = ['U', 'D', 'L', 'R', 'F', 'B'];
+      const SOLVER_MODS = ['', "'", '2'];
+      const SOLVER_MOVES = [];
+      for (let fi = 0; fi < SOLVER_FACES.length; fi++) {
+        for (let mi = 0; mi < 3; mi++) {
+          SOLVER_MOVES.push({
+            face: SOLVER_FACES[fi],
+            faceIdx: fi,
+            axis: fi >> 1,
+            turns: mi === 2 ? 2 : mi === 1 ? 3 : 1,
+            label: SOLVER_FACES[fi] + SOLVER_MODS[mi]
+          });
+        }
+      }
+
+      const EDGE_STATES = [];
+      const EDGE_STATE_MAP = new Map();
+      for (let x = -1; x <= 1; x++) {
+        for (let y = -1; y <= 1; y++) {
+          for (let z = -1; z <= 1; z++) {
+            if (Math.abs(x) + Math.abs(y) + Math.abs(z) !== 2) continue;
+            const normals = [];
+            if (x !== 0) normals.push([x, 0, 0]);
+            if (y !== 0) normals.push([0, y, 0]);
+            if (z !== 0) normals.push([0, 0, z]);
+            for (let k = 0; k < normals.length; k++) {
+              const [nx, ny, nz] = normals[k];
+              const idx = EDGE_STATES.length;
+              EDGE_STATES.push({ x, y, z, nx, ny, nz });
+              EDGE_STATE_MAP.set(`${x},${y},${z}|${nx},${ny},${nz}`, idx);
+            }
+          }
+        }
+      }
+
+      function edgeKey(x, y, z, nx, ny, nz) {
+        return EDGE_STATE_MAP.get(`${x},${y},${z}|${nx},${ny},${nz}`);
+      }
+
+      const EDGE_MOVE = Array.from({ length: 24 }, () => new Int8Array(18));
+      for (let s = 0; s < 24; s++) {
+        const st = EDGE_STATES[s];
+        for (let m = 0; m < 18; m++) {
+          const mv = SOLVER_MOVES[m];
+          let { x, y, z, nx, ny, nz } = st;
+          const match =
+            (mv.face === 'R' && x === 1) ||
+            (mv.face === 'L' && x === -1) ||
+            (mv.face === 'U' && y === 1) ||
+            (mv.face === 'D' && y === -1) ||
+            (mv.face === 'F' && z === 1) ||
+            (mv.face === 'B' && z === -1);
+          if (match) {
+            for (let t = 0; t < mv.turns; t++) {
+              [x, y, z] = rotateVecCW(mv.face, x, y, z);
+              [nx, ny, nz] = rotateVecCW(mv.face, nx, ny, nz);
+            }
+          }
+          EDGE_MOVE[s][m] = edgeKey(x, y, z, nx, ny, nz);
+        }
+      }
+
+      const CROSS_GOALS = [
+        edgeKey(0, -1, 1, 0, -1, 0),
+        edgeKey(1, -1, 0, 0, -1, 0),
+        edgeKey(0, -1, -1, 0, -1, 0),
+        edgeKey(-1, -1, 0, 0, -1, 0)
+      ];
+
+      function buildPairDist(gA, gB) {
+        const dist = new Int8Array(24 * 24).fill(-1);
+        const queue = new Int16Array(24 * 24);
+        let head = 0, tail = 0;
+        const start = gA * 24 + gB;
+        dist[start] = 0;
+        queue[tail++] = start;
+        while (head < tail) {
+          const cur = queue[head++];
+          const d = dist[cur];
+          const a = (cur / 24) | 0;
+          const b = cur % 24;
+          for (let m = 0; m < 18; m++) {
+            const na = EDGE_MOVE[a][m];
+            const nb = EDGE_MOVE[b][m];
+            const nxt = na * 24 + nb;
+            if (dist[nxt] === -1) {
+              dist[nxt] = d + 1;
+              queue[tail++] = nxt;
+            }
+          }
+        }
+        return dist;
+      }
+
+      const DIST_PAIR_A = buildPairDist(CROSS_GOALS[0], CROSS_GOALS[1]);
+      const DIST_PAIR_B = buildPairDist(CROSS_GOALS[2], CROSS_GOALS[3]);
+
+      function getZ2WhiteCrossStates() {
+        const states = [-1, -1, -1, -1];
+        const colorToSlot = new Map([
+          [STICKER_COLORS.F, 0],
+          [STICKER_COLORS.L, 1],
+          [STICKER_COLORS.B, 2],
+          [STICKER_COLORS.R, 3]
+        ]);
+
+        for (let i = 0; i < cubies.length; i++) {
+          const c = cubies[i];
+          if (c.stickers.length !== 2) continue;
+          let whiteSt = null;
+          let otherSt = null;
+          for (let j = 0; j < 2; j++) {
+            if (c.stickers[j].color === STICKER_COLORS.U) whiteSt = c.stickers[j];
+            else otherSt = c.stickers[j];
+          }
+          if (!whiteSt || !otherSt) continue;
+          const slot = colorToSlot.get(otherSt.color);
+          if (slot === undefined) continue;
+          states[slot] = edgeKey(-c.x, -c.y, c.z, -whiteSt.nx, -whiteSt.ny, whiteSt.nz);
+        }
+        return states;
+      }
+
+      const CROSS_ORIENTATIONS = [
+        { name: '白底綠前', rotHint: '翻轉 z2', map: { U: 'U', D: 'D', F: 'F', R: 'R', B: 'B', L: 'L' } },
+        { name: '白底橘前', rotHint: '翻轉 z2 y', map: { U: 'U', D: 'D', R: 'F', B: 'R', L: 'B', F: 'L' } },
+        { name: '白底藍前', rotHint: '翻轉 z2 y2', map: { U: 'U', D: 'D', B: 'F', L: 'R', F: 'B', R: 'L' } },
+        { name: '白底紅前', rotHint: "翻轉 z2 y'", map: { U: 'U', D: 'D', L: 'F', F: 'R', R: 'B', B: 'L' } }
+      ];
+
+      function pickBestErgonomicOrientation(rawMoves) {
+        let best = null;
+        for (let oi = 0; oi < CROSS_ORIENTATIONS.length; oi++) {
+          const ori = CROSS_ORIENTATIONS[oi];
+          let bCount = 0;
+          let lCount = 0;
+          const mapped = rawMoves.map(tok => {
+            const newFace = ori.map[tok[0]];
+            if (newFace === 'B') bCount++;
+            else if (newFace === 'L') lCount++;
+            return newFace + tok.slice(1);
+          });
+          const score = bCount * 1000 + lCount * 10 + oi;
+          if (!best || score < best.score) {
+            best = { score, bCount, ori, moves: mapped };
+          }
+        }
+        return best;
+      }
+
+      function solveWhiteCross() {
+        const [s0, s1, s2, s3] = getZ2WhiteCrossStates();
+        if (s0 < 0 || s1 < 0 || s2 < 0 || s3 < 0) return null;
+
+        const [g0, g1, g2, g3] = CROSS_GOALS;
+        if (s0 === g0 && s1 === g1 && s2 === g2 && s3 === g3) {
+          return { ori: CROSS_ORIENTATIONS[0], moves: [] };
+        }
+
+        const path = [];
+        let bestOverall = null;
+        let foundCount = 0;
+
+        function dfs(e0, e1, e2, e3, g, bound, lastFace, lastAxis) {
+          if (foundCount >= 32) return;
+          if (bestOverall && bestOverall.score < 10) return;
+
+          const h = Math.max(DIST_PAIR_A[e0 * 24 + e1], DIST_PAIR_B[e2 * 24 + e3]);
+          if (g + h > bound) return;
+          if (e0 === g0 && e1 === g1 && e2 === g2 && e3 === g3) {
+            foundCount++;
+            const candidate = pickBestErgonomicOrientation(path);
+            if (!bestOverall || candidate.score < bestOverall.score) {
+              bestOverall = candidate;
+            }
+            return;
+          }
+
+          for (let m = 0; m < 18; m++) {
+            const mv = SOLVER_MOVES[m];
+            if (mv.faceIdx === lastFace) continue;
+            if (mv.axis === lastAxis && mv.faceIdx < lastFace) continue;
+
+            const ne0 = EDGE_MOVE[e0][m];
+            const ne1 = EDGE_MOVE[e1][m];
+            const ne2 = EDGE_MOVE[e2][m];
+            const ne3 = EDGE_MOVE[e3][m];
+
+            path.push(mv.label);
+            dfs(ne0, ne1, ne2, ne3, g + 1, bound, mv.faceIdx, mv.axis);
+            path.pop();
+            if (foundCount >= 32 || (bestOverall && bestOverall.score < 10)) return;
+          }
+        }
+
+        let bound = Math.max(DIST_PAIR_A[s0 * 24 + s1], DIST_PAIR_B[s2 * 24 + s3]);
+        while (bound <= 8) {
+          dfs(s0, s1, s2, s3, 0, bound, -1, -1);
+          if (bestOverall) return bestOverall;
+          bound++;
+        }
+        return null;
+      }
+
+      // UI Wiring
+      const form = document.getElementById('scramble-form');
+      const input = document.getElementById('scramble-input');
+      const errorEl = document.getElementById('scramble-error');
+      const moveCountBadge = document.getElementById('move-count-badge');
+      const crossOrientationText = document.getElementById('cross-orientation-text');
+      const crossStepBadge = document.getElementById('cross-step-badge');
+      const crossSolutionText = document.getElementById('cross-solution-text');
+      const applyBtn = document.getElementById('apply-btn');
+      const randomBtn = document.getElementById('random-btn');
+      const solvedBtn = document.getElementById('solved-btn');
+      const resetViewBtn = document.getElementById('reset-view-btn');
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.classList.remove('hidden');
+        input.setAttribute('aria-invalid', 'true');
+        input.classList.remove('border-mobile-border', 'focus:border-mobile-btn', 'focus:ring-mobile-btn');
+        input.classList.add('border-mobile-error', 'focus:border-mobile-error', 'focus:ring-mobile-error');
+      }
+
+      function clearError() {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+        input.removeAttribute('aria-invalid');
+        input.classList.remove('border-mobile-error', 'focus:border-mobile-error', 'focus:ring-mobile-error');
+        input.classList.add('border-mobile-border', 'focus:border-mobile-btn', 'focus:ring-mobile-btn');
+      }
+
+      function executeScramble(rawText) {
+        const parsed = parseScramble(rawText);
+        if (!parsed.ok) {
+          showError(parsed.error);
+          return false;
+        }
+        clearError();
+        applyScramble(parsed.moves);
+        moveCountBadge.textContent = `${parsed.moves.length} 步`;
+
+        const crossRes = solveWhiteCross();
+        if (crossRes === null) {
+          crossOrientationText.textContent = '無法計算（請確認中心塊朝向）';
+          crossStepBadge.textContent = '—';
+          crossSolutionText.textContent = '—';
+        } else if (crossRes.moves.length === 0) {
+          crossOrientationText.textContent = `${crossRes.ori.name}（${crossRes.ori.rotHint}）`;
+          crossStepBadge.textContent = '0 步';
+          crossSolutionText.textContent = '白底十字已完成';
+        } else {
+          crossOrientationText.textContent = `${crossRes.ori.name}（由標準朝向${crossRes.ori.rotHint}後執行）`;
+          crossStepBadge.textContent = `${crossRes.moves.length} 步`;
+          crossSolutionText.textContent = crossRes.moves.join(' ');
+        }
+
+        renderCube();
+        return true;
+      }
+
+      applyBtn.addEventListener('click', () => {
+        executeScramble(input.value);
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeScramble(input.value);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          executeScramble(input.value);
+        }
+      });
+
+      randomBtn.addEventListener('click', () => {
+        const s = generateRandomScramble(20);
+        input.value = s;
+        executeScramble(s);
+      });
+
+      solvedBtn.addEventListener('click', () => {
+        input.value = '';
+        executeScramble('');
+      });
+
+      resetViewBtn.addEventListener('click', () => {
+        camRot = getDefaultRotation();
+        camZoom = 1.0;
+        velX = 0;
+        velY = 0;
+        renderCube();
+      });
+
+      // Initialize
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+          if (resizeCanvas()) renderCube();
+        });
+        ro.observe(stage);
+      }
+
+      window.addEventListener('resize', () => {
+        if (resizeCanvas()) renderCube();
+      });
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        renderCube();
+      });
+
+      resizeCanvas();
+      executeScramble(input.value);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+
+</body></html>
